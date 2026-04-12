@@ -23,6 +23,7 @@ public class MainViewModel : INotifyPropertyChanged
         StartCommand = new RelayCommand(Start, () => !IsRunning && ValidateInputs());
         BrowseSourceCommand = new RelayCommand(BrowseSource);
         BrowseOutputCommand = new RelayCommand(BrowseOutput);
+        CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => IsRunning);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -77,6 +78,7 @@ public class MainViewModel : INotifyPropertyChanged
     public ICommand StartCommand { get; }
     public ICommand BrowseSourceCommand { get; }
     public ICommand BrowseOutputCommand { get; }
+    public ICommand CancelCommand { get; }
 
     private bool ValidateInputs()
     {
