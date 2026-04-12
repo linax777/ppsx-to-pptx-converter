@@ -29,7 +29,7 @@ public class DomainModelsTests
     [Fact]
     public void ConversionSummary_SumsCorrectly()
     {
-        var summary = new ConversionSummary(success: 3, skipped: 1, failed: 1);
+        var summary = new ConversionSummary(Success: 3, Skipped: 1, Failed: 1);
         
         Assert.Equal(3, summary.Success);
         Assert.Equal(1, summary.Skipped);
