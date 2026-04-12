@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace PpsxToPptx.Domain;
 
 public enum InputKind { File, Directory }
@@ -5,7 +7,7 @@ public enum InputKind { File, Directory }
 public enum OutputMode { SameFolder, CustomFolder }
 
 public record ConversionRequest(
-    FileInfo SourcePath,
+    FileSystemInfo SourcePath,
     InputKind InputKind,
     OutputMode OutputMode,
     DirectoryInfo? OutputDir);
