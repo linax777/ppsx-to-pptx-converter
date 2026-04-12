@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>PPSX 轉 PPTX 轉換器</value></data>
+  <data name="InputLabel" xml:space="preserve"><value>輸入</value></data>
+  <data name="FileMode" xml:space="preserve"><value>檔案</value></data>
+  <data name="DirectoryMode" xml:space="preserve"><value>資料夾</value></data>
+  <data name="SourcePathLabel" xml:space="preserve"><value>來源路徑</value></data>
+  <data name="BrowseButton" xml:space="preserve"><value>瀏覽...</value></data>
+  <data name="DropHint" xml:space="preserve"><value>拖放 .ppsx 檔案或資料夾至此</value></data>
+  <data name="OutputLabel" xml:space="preserve"><value>輸出</value></data>
+  <data name="SameFolderMode" xml:space="preserve"><value>同資料夾</value></data>
+  <data name="CustomFolderMode" xml:space="preserve"><value>自訂資料夾</value></data>
+  <data name="OutputPathLabel" xml:space="preserve"><value>輸出資料夾</value></data>
+  <data name="StartButton" xml:space="preserve"><value>開始轉換</value></data>
+  <data name="SuccessLabel" xml:space="preserve"><value>成功</value></data>
+  <data name="SkippedLabel" xml:space="preserve"><value>跳過</value></data>
+  <data name="FailedLabel" xml:space="preserve"><value>失敗</value></data>
+  <data name="StatusSuccess" xml:space="preserve"><value>[成功]</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>[跳過]</value></data>
+  <data name="StatusFailed" xml:space="preserve"><value>[失敗]</value></data>
+  <data name="ErrorInvalidDrop" xml:space="preserve"><value>無效的檔案類型。請拖放 .ppsx 檔案或資料夾。</value></data>
+  <data name="ErrorSourceNotFound" xml:space="preserve"><value>來源路徑不存在。</value></data>
+  <data name="ErrorOutputFolderRequired" xml:space="preserve"><value>自訂輸出模式需要輸出資料夾。</value></data>
+  <data name="ErrorOutputFolderInvalid" xml:space="preserve"><value>輸出資料夾必須是已存在的目錄。</value></data>
+  <data name="ErrorConversionFailed" xml:space="preserve"><value>轉換失敗</value></data>
+  <data name="TargetExists" xml:space="preserve"><value>目標已存在</value></data>
+</root>

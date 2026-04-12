@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>PPSX to PPTX Converter</value></data>
+  <data name="InputLabel" xml:space="preserve"><value>Input</value></data>
+  <data name="FileMode" xml:space="preserve"><value>File</value></data>
+  <data name="DirectoryMode" xml:space="preserve"><value>Folder</value></data>
+  <data name="SourcePathLabel" xml:space="preserve"><value>Source path</value></data>
+  <data name="BrowseButton" xml:space="preserve"><value>Browse...</value></data>
+  <data name="DropHint" xml:space="preserve"><value>Drop .ppsx file or folder here</value></data>
+  <data name="OutputLabel" xml:space="preserve"><value>Output</value></data>
+  <data name="SameFolderMode" xml:space="preserve"><value>Same folder</value></data>
+  <data name="CustomFolderMode" xml:space="preserve"><value>Custom folder</value></data>
+  <data name="OutputPathLabel" xml:space="preserve"><value>Output folder</value></data>
+  <data name="StartButton" xml:space="preserve"><value>Start Conversion</value></data>
+  <data name="SuccessLabel" xml:space="preserve"><value>Success</value></data>
+  <data name="SkippedLabel" xml:space="preserve"><value>Skipped</value></data>
+  <data name="FailedLabel" xml:space="preserve"><value>Failed</value></data>
+  <data name="StatusSuccess" xml:space="preserve"><value>[success]</value></data>
+  <data name="StatusSkipped" xml:space="preserve"><value>[skipped]</value></data>
+  <data name="StatusFailed" xml:space="preserve"><value>[failed]</value></data>
+  <data name="ErrorInvalidDrop" xml:space="preserve"><value>Invalid file type. Please drop a .ppsx file or a folder.</value></data>
+  <data name="ErrorSourceNotFound" xml:space="preserve"><value>Source path does not exist.</value></data>
+  <data name="ErrorOutputFolderRequired" xml:space="preserve"><value>Output folder is required for custom output mode.</value></data>
+  <data name="ErrorOutputFolderInvalid" xml:space="preserve"><value>Output folder must be an existing directory.</value></data>
+  <data name="ErrorConversionFailed" xml:space="preserve"><value>Conversion failed</value></data>
+  <data name="TargetExists" xml:space="preserve"><value>Target already exists</value></data>
+</root>
