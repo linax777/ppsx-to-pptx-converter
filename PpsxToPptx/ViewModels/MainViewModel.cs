@@ -144,6 +144,7 @@ public class MainViewModel : INotifyPropertyChanged
         finally
         {
             IsRunning = false;
+            _cts?.Dispose();
         }
     }
 
