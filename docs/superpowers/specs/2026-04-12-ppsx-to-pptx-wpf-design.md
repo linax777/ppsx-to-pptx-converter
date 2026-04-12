@@ -43,8 +43,11 @@ PpsxToPptx/
 │   └── PowerPointConverter.cs       # PowerPoint COM 配接器
 ├── Services/
 │   └── ConversionService.cs          # 轉換流程協調，跳過邏輯，摘要統計
-└── ViewModels/
-    └── MainViewModel.cs              # MVVM 繫結和命令
+├── ViewModels/
+│   └── MainViewModel.cs              # MVVM 繫結和命令
+└── Resources/
+    ├── Strings.resx                  # 預設英文字串
+    └── Strings.zh-Hant.resx          # 繁體中文字串
 ```
 
 職責分工：
@@ -53,7 +56,63 @@ PpsxToPptx/
 - **FileDiscovery**：來源路徑驗證、單層列舉、`.ppsx` 過濾
 - **PowerPointConverter**：COM 自動化 — 開啟、另存新檔、關閉、釋放資源
 
-## 4) 資料模型
+## 4) 多語言支援
+
+使用 .NET Resource Manager (.resx) 實作語系自動切換。
+
+### 語系判斷邏輯
+
+1. 程式啟動時讀取 `CultureInfo.CurrentUICulture`
+2. 檢查是否為 `zh-Hant`（繁體中文）—— 是則使用繁體中文，否則使用英文
+3. 可擴充：未來可加入 `zh-Hans`（簡體中文）、日文等
+
+### 資源檔結構
+
+| 檔案 | 用途 |
+|------|------|
+| `Resources/Strings.resx` | 預設英文（fallback） |
+| `Resources/Strings.zh-Hant.resx` | 繁體中文 |
+
+### 資源字串列表
+
+| Key | 英文 | 繁體中文 |
+|-----|------|---------|
+| `AppTitle` | PPSX to PPTX Converter | PPSX 轉 PPTX 轉換器 |
+| `InputLabel` | Input | 輸入 |
+| `FileMode` | File | 檔案 |
+| `DirectoryMode` | Folder | 資料夾 |
+| `SourcePathLabel` | Source path | 來源路徑 |
+| `BrowseButton` | Browse... | 瀏覽... |
+| `DropHint` | Drop .ppsx file or folder here | 拖放 .ppsx 檔案或資料夾至此 |
+| `OutputLabel` | Output | 輸出 |
+| `SameFolderMode` | Same folder | 同資料夾 |
+| `CustomFolderMode` | Custom folder | 自訂資料夾 |
+| `OutputPathLabel` | Output folder | 輸出資料夾 |
+| `StartButton` | Start Conversion | 開始轉換 |
+| `SuccessLabel` | Success | 成功 |
+| `SkippedLabel` | Skipped | 跳過 |
+| `FailedLabel` | Failed | 失敗 |
+| `StatusSuccess` | [success] | [成功] |
+| `StatusSkipped` | [skipped] | [跳過] |
+| `StatusFailed` | [failed] | [失敗] |
+| `ErrorInvalidDrop` | Invalid file type. Please drop a .ppsx file or a folder. | 無效的檔案類型。請拖放 .ppsx 檔案或資料夾。 |
+| `ErrorSourceNotFound` | Source path does not exist. | 來源路徑不存在。 |
+| `ErrorOutputFolderRequired` | Output folder is required for custom output mode. | 自訂輸出模式需要輸出資料夾。 |
+| `ErrorOutputFolderInvalid` | Output folder must be an existing directory. | 輸出資料夾必須是已存在的目錄。 |
+| `ErrorConversionFailed` | Conversion failed | 轉換失敗 |
+| `TargetExists` | Target already exists | 目標已存在 |
+
+### 語系切換時機
+
+- **僅在程式啟動時**：根據 `CultureInfo.CurrentUICulture` 一次性載入，執行期間不變更
+
+### 實作方式
+
+1. 建立 `Resources/Strings.resx` 並設定 Default Runtime Behaviour 為 `Public`
+2. 在 XAML 中使用 `x:Static` 靜態繫結到強型別資源類別
+3. ViewModel 中的錯誤訊息透過 `Strings.ErrorXxx` 取得
+
+## 5) 資料模型
 
 ### InputKind (列舉)
 - `File` — 單一檔案模式
@@ -80,7 +139,7 @@ PpsxToPptx/
 - `Skipped: int`
 - `Failed: int`
 
-## 5) 元件設計
+## 6) 元件設計
 
 ### MainViewModel
 
@@ -141,7 +200,7 @@ PpsxToPptx/
 
 錯誤包裝：若有 COM 錯誤，拋出 `RuntimeException` 並附上可讀的訊息。
 
-## 6) UI 配置
+## 7) UI 配置
 
 ```
 +----------------------------------------------------------+
@@ -173,7 +232,7 @@ PpsxToPptx/
 - 結果區域為唯讀的 ListBox 或 TextBox
 - 轉換執行期間 Start 按鈕設為禁用
 
-## 7) 拖放行為
+## 8) 拖放行為
 
 規則：
 - 接受一個拖放的項目（檔案或資料夾）
@@ -185,7 +244,7 @@ PpsxToPptx/
 - `AllowDrop="True"`
 - `Drop` 事件處理常式：解析 `e.Data.GetDataPresent(DataFormats.FileDrop)` 並驗證
 
-## 8) 執行緒模型
+## 9) 執行緒模型
 
 1. 使用者點擊「開始」
 2. ViewModel 在背景執行緒執行 `ConversionService.RunAsync()`
@@ -194,7 +253,7 @@ PpsxToPptx/
 5. 完成後，Summary 屬性更新為最終統計數字
 6. 所有 UI 更新透過 `Dispatcher.Invoke()` 回到 UI 執行緒
 
-## 9) 驗證策略
+## 10) 驗證策略
 
 單元測試（xUnit）：
 - `FileDiscoveryTests` — 驗證檔案/目錄模式行為
@@ -208,7 +267,7 @@ PpsxToPptx/
 - 自訂輸出資料夾正確放置檔案
 - 無效的拖放檔案類型被拒絕
 
-## 10) 錯誤處理
+## 11) 錯誤處理
 
 前置檢查：
 - 來源路徑存在
@@ -220,7 +279,7 @@ PpsxToPptx/
 - 詳細結果列表顯示標準化的錯誤訊息
 - 永遠釋放 COM 資源，避免孤立的 PowerPoint 程序
 
-## 11) 封裝與發布
+## 12) 封裝與發布
 
 目标：產出可在 Windows 執行的 .exe。
 
@@ -232,7 +291,7 @@ PpsxToPptx/
 - Windows
 - 已安裝 Microsoft PowerPoint
 
-## 12) 驗收標準
+## 13) 驗收標準
 
 功能被驗收的條件：
 - [x] 使用者可從選擇的檔案或資料夾轉換（非遞迴）
@@ -241,3 +300,4 @@ PpsxToPptx/
 - [x] 拖放支援一個檔案或一個資料夾
 - [x] 結果顯示摘要和每個檔案的狀態
 - [x] 程式可封裝為 Windows `.exe` 並執行
+- [x] 語系自動根據 Windows 系統語系切換（英文/繁體中文）
