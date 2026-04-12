@@ -1,10 +1,15 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using Ppt = Microsoft.Office.Interop.PowerPoint;
 
 namespace PpsxToPptx.Infrastructure;
 
 public class PowerPointConverter : IPresentationConverter
 {
+    private const int MsoFalse = 0;
+    private const int MsoTrue = -1;
+    private const int PpSaveAsOpenXMLPresentation = 24;
+
     public void Probe()
     {
         try
@@ -29,13 +34,13 @@ public class PowerPointConverter : IPresentationConverter
             app = new Ppt.ApplicationClass();
             presentation = app.Presentations.Open(
                 source.FullName,
-                WithWindow: 0,
-                ReadOnly: -1);
+                WithWindow: MsoFalse,
+                ReadOnly: MsoTrue);
 
             target.Directory?.Create();
             presentation.SaveAs(
                 target.FullName,
-                24);
+                PpSaveAsOpenXMLPresentation);
         }
         catch (Exception ex)
         {
@@ -44,8 +49,10 @@ public class PowerPointConverter : IPresentationConverter
         }
         finally
         {
-            if (presentation != null) presentation.Close();
-            if (app != null) app.Quit();
+            presentation?.Close();
+            app?.Quit();
+            if (app != null)
+                Marshal.FinalReleaseComObject(app);
         }
     }
 }
