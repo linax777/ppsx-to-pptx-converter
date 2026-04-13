@@ -15,6 +15,7 @@ public class MainViewModel : INotifyPropertyChanged
 {
     private readonly ConversionService _service;
     private CancellationTokenSource? _cts;
+    private string _currentLanguage = "English";
 
     public MainViewModel()
     {
@@ -24,6 +25,8 @@ public class MainViewModel : INotifyPropertyChanged
         BrowseSourceCommand = new RelayCommand(BrowseSource);
         BrowseOutputCommand = new RelayCommand(BrowseOutput);
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => IsRunning);
+        SwitchToEnglishCommand = new RelayCommand(() => SwitchLanguage("English"));
+        SwitchToChineseCommand = new RelayCommand(() => SwitchLanguage("繁體中文"));
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -79,6 +82,17 @@ public class MainViewModel : INotifyPropertyChanged
     public ICommand BrowseSourceCommand { get; }
     public ICommand BrowseOutputCommand { get; }
     public ICommand CancelCommand { get; }
+    public ICommand SwitchToEnglishCommand { get; }
+    public ICommand SwitchToChineseCommand { get; }
+
+    public string CurrentLanguage
+    {
+        get => _currentLanguage;
+        set { _currentLanguage = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsEnglishChecked)); OnPropertyChanged(nameof(IsChineseChecked)); }
+    }
+
+    public bool IsEnglishChecked => CurrentLanguage == "English";
+    public bool IsChineseChecked => CurrentLanguage == "繁體中文";
 
     private bool ValidateInputs()
     {
@@ -150,6 +164,13 @@ public class MainViewModel : INotifyPropertyChanged
 
     protected void OnPropertyChanged([CallerMemberName] string? name = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+    private void SwitchLanguage(string language)
+    {
+        CurrentLanguage = language;
+        var cultureName = language == "English" ? "en-US" : "zh-Hant";
+        LocalizationManager.SetCulture(cultureName);
+    }
 }
 
 public class RelayCommand : ICommand
