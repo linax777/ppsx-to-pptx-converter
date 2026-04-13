@@ -99,6 +99,16 @@ public class MainViewModel : INotifyPropertyChanged
     public string MenuFile => LocalizationManager.MenuFile;
     public string MenuLanguage => LocalizationManager.MenuLanguage;
     public string MenuHelp => LocalizationManager.MenuHelp;
+    public string AppTitle => LocalizationManager.AppTitle;
+    public string InputLabel => LocalizationManager.InputLabel;
+    public string FileModeLabel => LocalizationManager.FileMode;
+    public string DirectoryModeLabel => LocalizationManager.DirectoryMode;
+    public string BrowseButtonLabel => LocalizationManager.BrowseButton;
+    public string DropHintLabel => LocalizationManager.DropHint;
+    public string OutputLabel => LocalizationManager.OutputLabel;
+    public string SameFolderModeLabel => LocalizationManager.SameFolderMode;
+    public string CustomFolderModeLabel => LocalizationManager.CustomFolderMode;
+    public string StartButtonLabel => LocalizationManager.StartButton;
 
     private bool ValidateInputs()
     {
@@ -152,6 +162,11 @@ public class MainViewModel : INotifyPropertyChanged
         {
             var summary = await _service.RunAsync(request, progress, _cts.Token);
             SummaryText = $"{Strings.SuccessLabel}: {summary.Success}  {Strings.SkippedLabel}: {summary.Skipped}  {Strings.FailedLabel}: {summary.Failed}";
+
+            if (summary.Failed > 0 && !Results.Any(message => message.StartsWith("[failed]", StringComparison.OrdinalIgnoreCase)))
+            {
+                Results.Add($"[failed] {Strings.ErrorConversionFailed}: no detailed error message was produced.");
+            }
         }
         catch (OperationCanceledException)
         {
@@ -176,11 +191,21 @@ public class MainViewModel : INotifyPropertyChanged
         CurrentLanguage = language;
         var cultureName = language == "English" ? "en-US" : "zh-Hant";
         LocalizationManager.SetCulture(cultureName);
+        OnPropertyChanged(nameof(AppTitle));
         OnPropertyChanged(nameof(MenuFile));
         OnPropertyChanged(nameof(MenuLanguage));
         OnPropertyChanged(nameof(MenuHelp));
         OnPropertyChanged(nameof(LangEnglish));
         OnPropertyChanged(nameof(LangChinese));
+        OnPropertyChanged(nameof(InputLabel));
+        OnPropertyChanged(nameof(FileModeLabel));
+        OnPropertyChanged(nameof(DirectoryModeLabel));
+        OnPropertyChanged(nameof(BrowseButtonLabel));
+        OnPropertyChanged(nameof(DropHintLabel));
+        OnPropertyChanged(nameof(OutputLabel));
+        OnPropertyChanged(nameof(SameFolderModeLabel));
+        OnPropertyChanged(nameof(CustomFolderModeLabel));
+        OnPropertyChanged(nameof(StartButtonLabel));
     }
 }
 

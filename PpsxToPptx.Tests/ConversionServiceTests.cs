@@ -62,12 +62,102 @@ public class ConversionServiceTests : IDisposable
         Assert.Equal(1, summary.Failed);
     }
 
+    [Fact]
+    public async Task RunAsync_DirectoryInput_NormalizesSourcePathType()
+    {
+        _temp.CreateFile("a.ppsx", "x");
+
+        var request = new ConversionRequest(
+            new FileInfo(_temp.Root.FullName),
+            InputKind.Directory,
+            OutputMode.SameFolder,
+            null);
+
+        var summary = await _service.RunAsync(request, progress: null);
+
+        Assert.Equal(1, summary.Success);
+        Assert.Equal(0, summary.Skipped);
+        Assert.Equal(0, summary.Failed);
+    }
+
+    [Fact]
+    public async Task RunAsync_ReportsFailureDetailToProgress()
+    {
+        var src = _temp.CreateFile("a.ppsx", "x");
+        _converter.ShouldFailOn = "a.ppsx";
+        var progress = new CapturingProgress();
+
+        var summary = await _service.RunAsync(
+            new ConversionRequest(src, InputKind.File, OutputMode.SameFolder, null),
+            progress);
+
+        Assert.Equal(0, summary.Success);
+        Assert.Equal(0, summary.Skipped);
+        Assert.Equal(1, summary.Failed);
+        Assert.Contains(progress.Messages, message => message.Contains("boom"));
+    }
+
+    [Fact]
+    public async Task RunAsync_ReportsSuccessWithTargetPptxName()
+    {
+        var src = _temp.CreateFile("demo.ppsx", "x");
+        var progress = new CapturingProgress();
+
+        var summary = await _service.RunAsync(
+            new ConversionRequest(src, InputKind.File, OutputMode.SameFolder, null),
+            progress);
+
+        Assert.Equal(1, summary.Success);
+        Assert.Contains(progress.Messages, message =>
+            message.Contains("[success]") &&
+            message.Contains("demo.pptx"));
+    }
+
+    [Fact]
+    public async Task RunAsync_ProcessingLog_ShowsSourceAndTargetNames()
+    {
+        var src = _temp.CreateFile("demo.ppsx", "x");
+        var progress = new CapturingProgress();
+
+        var summary = await _service.RunAsync(
+            new ConversionRequest(src, InputKind.File, OutputMode.SameFolder, null),
+            progress);
+
+        Assert.Equal(1, summary.Success);
+        Assert.Contains(progress.Messages, message =>
+            message.StartsWith("[processing]", StringComparison.OrdinalIgnoreCase) &&
+            message.Contains("demo.ppsx") &&
+            message.Contains("demo.pptx") &&
+            message.Contains("->"));
+    }
+
+    [Fact]
+    public async Task RunAsync_ProbeFailure_ThrowsWithFormattedMessage()
+    {
+        var src = _temp.CreateFile("a.ppsx", "x");
+        _converter.ProbeException = new EmptyMessageException();
+        var progress = new CapturingProgress();
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            _service.RunAsync(
+                new ConversionRequest(src, InputKind.File, OutputMode.SameFolder, null),
+                progress));
+
+        Assert.Contains(nameof(EmptyMessageException), ex.Message);
+        Assert.Contains(progress.Messages, message => message.Contains(nameof(EmptyMessageException)));
+    }
+
     private class FakeConverter : IPresentationConverter
     {
         public FileInfo? CapturedTarget { get; private set; }
         public string? ShouldFailOn { get; set; }
+        public Exception? ProbeException { get; set; }
 
-        public void Probe() { }
+        public void Probe()
+        {
+            if (ProbeException is not null)
+                throw ProbeException;
+        }
 
         public void Convert(FileInfo source, FileInfo target)
         {
@@ -76,6 +166,21 @@ public class ConversionServiceTests : IDisposable
                 throw new InvalidOperationException("boom");
             File.WriteAllBytes(target.FullName, Array.Empty<byte>());
         }
+    }
+
+    private class CapturingProgress : IProgress<string>
+    {
+        public List<string> Messages { get; } = new();
+
+        public void Report(string value)
+        {
+            Messages.Add(value);
+        }
+    }
+
+    private class EmptyMessageException : Exception
+    {
+        public override string Message => string.Empty;
     }
 
     public void Dispose() => _temp.Dispose();

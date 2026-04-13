@@ -1,6 +1,7 @@
 using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using PpsxToPptx.Converters;
 using PpsxToPptx.ViewModels;
 
@@ -50,6 +51,31 @@ public class MainWindowTests
             vm.SwitchToChineseCommand.Execute(null);
 
             Assert.Equal("_語言", languageMenu.Header?.ToString());
+        });
+    }
+
+    [Fact]
+    public void MainContentLabel_UpdatesAfterLanguageSwitch()
+    {
+        RunInSta(() =>
+        {
+            LocalizationManager.SetCulture("en-US");
+
+            var window = new MainWindow();
+            var vm = Assert.IsType<MainViewModel>(window.DataContext);
+            var dock = Assert.IsType<DockPanel>(window.Content);
+            var grid = Assert.IsType<Grid>(dock.Children[1]);
+            var inputLabel = Assert.IsType<TextBlock>(
+                grid.Children.Cast<UIElement>()
+                    .First(child => child is TextBlock text && Grid.GetRow(text) == 0));
+
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            Assert.Equal("Input", inputLabel.Text);
+
+            vm.SwitchToChineseCommand.Execute(null);
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+            Assert.Equal("輸入", inputLabel.Text);
         });
     }
 

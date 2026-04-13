@@ -1,0 +1,52 @@
+# .NET
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# NuGet
+*.nupkg
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Rider / IntelliJ
+.idea/
+*.DotSettings.user
+
+# MSBuild
+*.log
+*.tmp
+
+# Test Results
+[Tt]est[Rr]esult*/
+*.trx
+coverage*/
+
+# Build outputs / published
+dist/
+publish/
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Dev
+docs/superpowers/

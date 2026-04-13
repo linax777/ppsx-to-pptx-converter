@@ -18,19 +18,44 @@ public class ConversionService
         IProgress<string>? progress,
         CancellationToken cancellationToken = default)
     {
-        _converter.Probe();
-        var sources = FileDiscovery.Discover(request.SourcePath, request.InputKind);
+        try
+        {
+            _converter.Probe();
+        }
+        catch (Exception ex)
+        {
+            var detail = ExceptionMessageFormatter.Format(ex);
+            progress?.Report($"[failed] startup: {detail}");
+            throw new InvalidOperationException(detail, ex);
+        }
+
+        FileSystemInfo sourcePath = request.InputKind == InputKind.File
+            ? new FileInfo(request.SourcePath.FullName)
+            : new DirectoryInfo(request.SourcePath.FullName);
+        FileInfo[] sources;
+        try
+        {
+            sources = FileDiscovery.Discover(sourcePath, request.InputKind);
+        }
+        catch (Exception ex)
+        {
+            var detail = ExceptionMessageFormatter.Format(ex);
+            progress?.Report($"[failed] input: {detail}");
+            throw new InvalidOperationException(detail, ex);
+        }
+
         var results = new List<ConversionResult>();
 
         foreach (var source in sources)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = ResolveTarget(source, request);
-            progress?.Report($"[Processing] {source.Name}");
+            progress?.Report($"[processing] {source.Name} -> {target.Name}");
 
             if (target.Exists)
             {
                 results.Add(new ConversionResult(source, target, "skipped", "Target already exists"));
+                progress?.Report($"[skipped] {target.Name}: Target already exists");
                 continue;
             }
 
@@ -38,10 +63,13 @@ public class ConversionService
             {
                 await Task.Run(() => _converter.Convert(source, target), cancellationToken);
                 results.Add(new ConversionResult(source, target, "success"));
+                progress?.Report($"[success] {target.Name}");
             }
             catch (Exception ex)
             {
-                results.Add(new ConversionResult(source, target, "failed", ex.Message));
+                var detail = ExceptionMessageFormatter.Format(ex);
+                results.Add(new ConversionResult(source, target, "failed", detail));
+                progress?.Report($"[failed] {target.Name}: {detail}");
             }
         }
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.ComponentModel;
 using System.Windows;
 using PpsxToPptx.Resources;
 
@@ -8,7 +9,18 @@ public static class LocalizationManager
 {
     public static event Action? CultureChanged;
 
-    public static CultureInfo CurrentCulture { get; private set; } = CultureInfo.CurrentUICulture;
+    private static CultureInfo _currentCulture = CultureInfo.CurrentUICulture;
+    public static CultureInfo CurrentCulture
+    {
+        get => _currentCulture;
+        private set
+        {
+            _currentCulture = value;
+            StaticPropertyChanged?.Invoke(null, new PropertyChangedEventArgs(nameof(CurrentCulture)));
+        }
+    }
+
+    public static event PropertyChangedEventHandler? StaticPropertyChanged;
 
     public static void SetCulture(string cultureName)
     {
