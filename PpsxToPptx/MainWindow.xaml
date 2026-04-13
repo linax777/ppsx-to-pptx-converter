@@ -9,14 +9,24 @@
         AllowDrop="True"
         Drop="Window_Drop"
         DragOver="Window_DragOver">
-    <Window.DataContext>
-        <vm:MainViewModel/>
-    </Window.DataContext>
-    <Window.Resources>
-        <converters:EnumBoolConverter x:Key="EnumBoolConverter"/>
-    </Window.Resources>
-
-    <Grid Margin="12">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+            </MenuItem>
+            <MenuItem Header="_Language">
+                <MenuItem Header="English"
+                          IsCheckable="True"
+                          IsChecked="{Binding IsEnglishChecked}"
+                          Command="{Binding SwitchToEnglishCommand}"/>
+                <MenuItem Header="繁體中文"
+                          IsCheckable="True"
+                          IsChecked="{Binding IsChineseChecked}"
+                          Command="{Binding SwitchToChineseCommand}"/>
+            </MenuItem>
+            <MenuItem Header="_Help">
+            </MenuItem>
+        </Menu>
+        <Grid Margin="12,24,12,12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -102,5 +112,6 @@
         <!-- Results List -->
         <ListBox Grid.Row="8" ItemsSource="{Binding Results}"
                  FontFamily="Consolas"/>
-    </Grid>
+        </Grid>
+    </DockPanel>
 </Window>
