@@ -26,8 +26,8 @@ public class PowerPointConverter : IPresentationConverter
 
     public void Convert(FileInfo source, FileInfo target)
     {
-        dynamic app = null;
-        dynamic presentation = null;
+        dynamic? app = null;
+        dynamic? presentation = null;
 
         try
         {
