@@ -1,4 +1,4 @@
-# ppsx-to-pptx GUI
+# ppsx-to-pptx-converter
 
 Language: English | [繁體中文](README.zh-TW.md)
 
@@ -18,11 +18,7 @@ A Windows desktop tool that converts `.ppsx` files into editable `.pptx` files t
 
 ## Run the EXE
 
-Run:
-
-`dist/ppsx-to-pptx/ppsx-to-pptx.exe`
-
-If you distribute the app, share the full `dist/ppsx-to-pptx/` folder contents together.
+Download `ppsx-to-pptx-converter.exe` file from the [latest release](https://github.com/yourname/yourrepo/releases/latest) and run it directly. No installation required.
 
 ## How to use
 

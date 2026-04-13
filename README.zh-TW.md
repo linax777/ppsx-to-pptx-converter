@@ -1,4 +1,4 @@
-# ppsx-to-pptx GUI
+# ppsx-to-pptx-conveter
 
 語言：[English](README.md) | 繁體中文
 
@@ -18,11 +18,7 @@
 
 ## 執行 EXE
 
-執行：
-
-`dist/ppsx-to-pptx/ppsx-to-pptx.exe`
-
-若要發佈，請將整個 `dist/ppsx-to-pptx/` 資料夾內容一併提供。
+從 [最新版本](https://github.com/yourname/yourrepo/releases/latest) 下載 `ppsx-to-pptx-converter.exe` 檔案，直接執行即可，無需安裝。
 
 ## 使用方式
 
