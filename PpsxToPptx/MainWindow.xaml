@@ -1,4 +1,5 @@
 <Window x:Class="PpsxToPptx.MainWindow"
+        x:Name="RootWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:PpsxToPptx.ViewModels"
@@ -12,19 +13,19 @@
         DragOver="Window_DragOver">
     <DockPanel>
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="{x:Static loc:LocalizationManager.MenuFile}">
+            <MenuItem Header="{Binding DataContext.MenuFile, ElementName=RootWindow}">
             </MenuItem>
-            <MenuItem Header="{x:Static loc:LocalizationManager.MenuLanguage}">
-                <MenuItem Header="{Binding LangEnglish}"
+            <MenuItem Header="{Binding DataContext.MenuLanguage, ElementName=RootWindow}">
+                <MenuItem Header="{Binding DataContext.LangEnglish, ElementName=RootWindow}"
                           IsCheckable="True"
-                          IsChecked="{Binding IsEnglishChecked, Mode=OneWay}"
-                          Command="{Binding SwitchToEnglishCommand}"/>
-                <MenuItem Header="{Binding LangChinese}"
+                          IsChecked="{Binding DataContext.IsEnglishChecked, ElementName=RootWindow, Mode=OneWay}"
+                          Command="{Binding DataContext.SwitchToEnglishCommand, ElementName=RootWindow}"/>
+                <MenuItem Header="{Binding DataContext.LangChinese, ElementName=RootWindow}"
                           IsCheckable="True"
-                          IsChecked="{Binding IsChineseChecked, Mode=OneWay}"
-                          Command="{Binding SwitchToChineseCommand}"/>
+                          IsChecked="{Binding DataContext.IsChineseChecked, ElementName=RootWindow, Mode=OneWay}"
+                          Command="{Binding DataContext.SwitchToChineseCommand, ElementName=RootWindow}"/>
             </MenuItem>
-            <MenuItem Header="{x:Static loc:LocalizationManager.MenuHelp}">
+            <MenuItem Header="{Binding DataContext.MenuHelp, ElementName=RootWindow}">
             </MenuItem>
         </Menu>
         <Grid Margin="12,24,12,12">

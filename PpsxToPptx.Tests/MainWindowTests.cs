@@ -32,6 +32,27 @@ public class MainWindowTests
         });
     }
 
+    [Fact]
+    public void LanguageMenuHeader_UpdatesAfterLanguageSwitch()
+    {
+        RunInSta(() =>
+        {
+            LocalizationManager.SetCulture("en-US");
+
+            var window = new MainWindow();
+            var vm = Assert.IsType<MainViewModel>(window.DataContext);
+            var dock = Assert.IsType<DockPanel>(window.Content);
+            var menu = Assert.IsType<Menu>(dock.Children[0]);
+            var languageMenu = Assert.IsType<MenuItem>(menu.Items[1]);
+
+            Assert.Equal("_Language", languageMenu.Header?.ToString());
+
+            vm.SwitchToChineseCommand.Execute(null);
+
+            Assert.Equal("_語言", languageMenu.Header?.ToString());
+        });
+    }
+
     private static void RunInSta(Action action)
     {
         Exception? error = null;

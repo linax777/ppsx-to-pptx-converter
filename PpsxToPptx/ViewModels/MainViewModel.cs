@@ -96,6 +96,9 @@ public class MainViewModel : INotifyPropertyChanged
 
     public string LangEnglish => LocalizationManager.LangEnglish;
     public string LangChinese => LocalizationManager.LangChinese;
+    public string MenuFile => LocalizationManager.MenuFile;
+    public string MenuLanguage => LocalizationManager.MenuLanguage;
+    public string MenuHelp => LocalizationManager.MenuHelp;
 
     private bool ValidateInputs()
     {
@@ -173,6 +176,9 @@ public class MainViewModel : INotifyPropertyChanged
         CurrentLanguage = language;
         var cultureName = language == "English" ? "en-US" : "zh-Hant";
         LocalizationManager.SetCulture(cultureName);
+        OnPropertyChanged(nameof(MenuFile));
+        OnPropertyChanged(nameof(MenuLanguage));
+        OnPropertyChanged(nameof(MenuHelp));
         OnPropertyChanged(nameof(LangEnglish));
         OnPropertyChanged(nameof(LangChinese));
     }
