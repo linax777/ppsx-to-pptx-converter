@@ -15,13 +15,13 @@
             <MenuItem Header="{x:Static loc:LocalizationManager.MenuFile}">
             </MenuItem>
             <MenuItem Header="{x:Static loc:LocalizationManager.MenuLanguage}">
-                <MenuItem Header="{x:Static loc:LocalizationManager.LangEnglish}"
+                <MenuItem Header="{Binding LangEnglish}"
                           IsCheckable="True"
-                          IsChecked="{Binding IsEnglishChecked}"
+                          IsChecked="{Binding IsEnglishChecked, Mode=OneWay}"
                           Command="{Binding SwitchToEnglishCommand}"/>
-                <MenuItem Header="{x:Static loc:LocalizationManager.LangChinese}"
+                <MenuItem Header="{Binding LangChinese}"
                           IsCheckable="True"
-                          IsChecked="{Binding IsChineseChecked}"
+                          IsChecked="{Binding IsChineseChecked, Mode=OneWay}"
                           Command="{Binding SwitchToChineseCommand}"/>
             </MenuItem>
             <MenuItem Header="{x:Static loc:LocalizationManager.MenuHelp}">

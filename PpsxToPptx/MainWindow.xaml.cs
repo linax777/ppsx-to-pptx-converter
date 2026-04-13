@@ -10,6 +10,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        DataContext = new ViewModels.MainViewModel();
     }
 
     private void Window_Drop(object sender, DragEventArgs e)

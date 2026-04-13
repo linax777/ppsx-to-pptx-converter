@@ -6,10 +6,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Office.Interop.PowerPoint" Version="15.0.4420" />
+    <PackageReference Include="Microsoft.Office.Interop.PowerPoint"
+                      Version="15.0.4420.1017"
+                      NoWarn="NU1701" />
   </ItemGroup>
 
   <ItemGroup>

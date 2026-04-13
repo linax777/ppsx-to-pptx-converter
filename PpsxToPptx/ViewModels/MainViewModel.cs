@@ -94,6 +94,9 @@ public class MainViewModel : INotifyPropertyChanged
     public bool IsEnglishChecked => CurrentLanguage == "English";
     public bool IsChineseChecked => CurrentLanguage == "繁體中文";
 
+    public string LangEnglish => LocalizationManager.LangEnglish;
+    public string LangChinese => LocalizationManager.LangChinese;
+
     private bool ValidateInputs()
     {
         if (string.IsNullOrWhiteSpace(SourcePath)) return false;
@@ -170,6 +173,8 @@ public class MainViewModel : INotifyPropertyChanged
         CurrentLanguage = language;
         var cultureName = language == "English" ? "en-US" : "zh-Hant";
         LocalizationManager.SetCulture(cultureName);
+        OnPropertyChanged(nameof(LangEnglish));
+        OnPropertyChanged(nameof(LangChinese));
     }
 }
 

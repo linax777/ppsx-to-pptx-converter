@@ -1,0 +1,64 @@
+using System.Runtime.ExceptionServices;
+using System.Windows;
+using System.Windows.Controls;
+using PpsxToPptx.Converters;
+using PpsxToPptx.ViewModels;
+
+namespace PpsxToPptx.Tests;
+
+public class MainWindowTests
+{
+    [Fact]
+    public void MainWindow_SetsDataContextToMainViewModel()
+    {
+        RunInSta(() =>
+        {
+            var window = new MainWindow();
+            Assert.IsType<MainViewModel>(window.DataContext);
+        });
+    }
+
+    [Fact]
+    public void LanguageMenu_UsesMenuItemsAsOptions()
+    {
+        RunInSta(() =>
+        {
+            var window = new MainWindow();
+            var dock = Assert.IsType<DockPanel>(window.Content);
+            var menu = Assert.IsType<Menu>(dock.Children[0]);
+            var languageMenu = Assert.IsType<MenuItem>(menu.Items[1]);
+
+            Assert.All(languageMenu.Items.Cast<object>(), item => Assert.IsType<MenuItem>(item));
+        });
+    }
+
+    private static void RunInSta(Action action)
+    {
+        Exception? error = null;
+
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                if (Application.Current is null)
+                {
+                    var app = new Application();
+                    app.Resources.Add("EnumBoolConverter", new EnumBoolConverter());
+                }
+
+                action();
+            }
+            catch (Exception ex)
+            {
+                error = ex;
+            }
+        });
+
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        if (error is not null)
+            ExceptionDispatchInfo.Capture(error).Throw();
+    }
+}
