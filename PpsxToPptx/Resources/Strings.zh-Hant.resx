@@ -52,4 +52,9 @@
   <data name="ErrorOutputFolderInvalid" xml:space="preserve"><value>輸出資料夾必須是已存在的目錄。</value></data>
   <data name="ErrorConversionFailed" xml:space="preserve"><value>轉換失敗</value></data>
   <data name="TargetExists" xml:space="preserve"><value>目標已存在</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>_檔案</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>_語言</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>_說明</value></data>
+  <data name="LangEnglish" xml:space="preserve"><value>英文</value></data>
+  <data name="LangChinese" xml:space="preserve"><value>繁體中文</value></data>
 </root>

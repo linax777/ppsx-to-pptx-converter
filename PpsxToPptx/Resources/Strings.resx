@@ -52,4 +52,9 @@
   <data name="ErrorOutputFolderInvalid" xml:space="preserve"><value>Output folder must be an existing directory.</value></data>
   <data name="ErrorConversionFailed" xml:space="preserve"><value>Conversion failed</value></data>
   <data name="TargetExists" xml:space="preserve"><value>Target already exists</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>_File</value></data>
+  <data name="MenuLanguage" xml:space="preserve"><value>_Language</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>_Help</value></data>
+  <data name="LangEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="LangChinese" xml:space="preserve"><value>繁體中文</value></data>
 </root>
