@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:PpsxToPptx.ViewModels"
         xmlns:converters="clr-namespace:PpsxToPptx.Converters"
-        Title="PPSX to PPTX Converter"
+        xmlns:loc="clr-namespace:PpsxToPptx"
+        Title="{x:Static loc:LocalizationManager.AppTitle}"
         Width="760" Height="520"
         MinWidth="600" MinHeight="400"
         AllowDrop="True"
@@ -11,19 +12,19 @@
         DragOver="Window_DragOver">
     <DockPanel>
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_File">
+            <MenuItem Header="{x:Static loc:LocalizationManager.MenuFile}">
             </MenuItem>
-            <MenuItem Header="_Language">
-                <MenuItem Header="English"
+            <MenuItem Header="{x:Static loc:LocalizationManager.MenuLanguage}">
+                <MenuItem Header="{x:Static loc:LocalizationManager.LangEnglish}"
                           IsCheckable="True"
                           IsChecked="{Binding IsEnglishChecked}"
                           Command="{Binding SwitchToEnglishCommand}"/>
-                <MenuItem Header="繁體中文"
+                <MenuItem Header="{x:Static loc:LocalizationManager.LangChinese}"
                           IsCheckable="True"
                           IsChecked="{Binding IsChineseChecked}"
                           Command="{Binding SwitchToChineseCommand}"/>
             </MenuItem>
-            <MenuItem Header="_Help">
+            <MenuItem Header="{x:Static loc:LocalizationManager.MenuHelp}">
             </MenuItem>
         </Menu>
         <Grid Margin="12,24,12,12">
@@ -44,13 +45,13 @@
         </Grid.ColumnDefinitions>
 
         <!-- Input Section -->
-        <TextBlock Grid.Row="0" Text="Input" FontWeight="Bold" FontSize="14" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="0" Text="{x:Static loc:LocalizationManager.InputLabel}" FontWeight="Bold" FontSize="14" Margin="0,0,0,4"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
-            <RadioButton Content="File"
+            <RadioButton Content="{x:Static loc:LocalizationManager.FileMode}"
                          IsChecked="{Binding InputKind, Converter={StaticResource EnumBoolConverter}, ConverterParameter=File}"
                          Margin="0,0,16,0"/>
-            <RadioButton Content="Folder"
+            <RadioButton Content="{x:Static loc:LocalizationManager.DirectoryMode}"
                          IsChecked="{Binding InputKind, Converter={StaticResource EnumBoolConverter}, ConverterParameter=Directory}"/>
         </StackPanel>
 
@@ -61,26 +62,26 @@
             </Grid.ColumnDefinitions>
             <TextBox Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}"
                      VerticalContentAlignment="Center" Padding="4"/>
-            <Button Grid.Column="1" Content="Browse..."
+            <Button Grid.Column="1" Content="{x:Static loc:LocalizationManager.BrowseButton}"
                     Command="{Binding BrowseSourceCommand}" Margin="8,0,0,0" Padding="12,4"/>
         </Grid>
 
         <!-- Drop Zone -->
         <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" CornerRadius="4"
                 Background="#F0F0F0" Padding="16" Margin="0,0,0,12">
-            <TextBlock Text="Drop .ppsx file or folder here"
+            <TextBlock Text="{x:Static loc:LocalizationManager.DropHint}"
                        HorizontalAlignment="Center" VerticalAlignment="Center"
                        Foreground="Gray"/>
         </Border>
 
         <!-- Output Section -->
-        <TextBlock Grid.Row="4" Text="Output" FontWeight="Bold" FontSize="14" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="4" Text="{x:Static loc:LocalizationManager.OutputLabel}" FontWeight="Bold" FontSize="14" Margin="0,0,0,4"/>
 
         <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,0,0,8">
-            <RadioButton Content="Same folder"
+            <RadioButton Content="{x:Static loc:LocalizationManager.SameFolderMode}"
                          IsChecked="{Binding OutputMode, Converter={StaticResource EnumBoolConverter}, ConverterParameter=SameFolder}"
                          Margin="0,0,16,0"/>
-            <RadioButton Content="Custom folder"
+            <RadioButton Content="{x:Static loc:LocalizationManager.CustomFolderMode}"
                          IsChecked="{Binding OutputMode, Converter={StaticResource EnumBoolConverter}, ConverterParameter=CustomFolder}"/>
         </StackPanel>
 
@@ -92,7 +93,7 @@
             <TextBox Text="{Binding OutputPath, UpdateSourceTrigger=PropertyChanged}"
                      VerticalContentAlignment="Center" Padding="4"
                      IsEnabled="{Binding IsCustomFolderMode}"/>
-            <Button Grid.Column="1" Content="Browse..."
+            <Button Grid.Column="1" Content="{x:Static loc:LocalizationManager.BrowseButton}"
                     Command="{Binding BrowseOutputCommand}"
                     IsEnabled="{Binding IsCustomFolderMode}"
                     Margin="8,0,0,0" Padding="12,4"/>
@@ -100,7 +101,7 @@
 
         <!-- Start Button and Summary -->
         <StackPanel Grid.Row="7" Orientation="Horizontal" VerticalAlignment="Top">
-            <Button Content="Start Conversion"
+            <Button Content="{x:Static loc:LocalizationManager.StartButton}"
                     Command="{Binding StartCommand}"
                     Padding="20,8" FontWeight="Bold"/>
             <Button Content="Cancel"
